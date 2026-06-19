@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Invocação do Mal — Trabalho de Português</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0806;
+    --wood:#161009;
+    --leather:#3d2817;
+    --brass:#8a6d3b;
+    --brass-bright:#b8945a;
+    --candle:#b5342a;
+    --paper:#ffffff;
+    --paper-dim:#e6e6e6;
+    --blood:#5c1c14;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--void);
+    color:var(--paper);
+    font-family:'EB Garamond', serif;
+    font-size:19px;
+    line-height:1.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  a{color:var(--brass-bright);}
+
+  ::selection{background:var(--blood); color:var(--paper);}
+
+  /* ---------- texture overlay ---------- */
+  .grain{
+    pointer-events:none;
+    position:fixed; inset:0; z-index:500;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ================= HERO / CAPA ================= */
+  .hero{
+    position:relative;
+    height:100svh;
+    min-height:600px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 38%, rgba(181,52,42,0.20), transparent 60%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, var(--wood) 0%, var(--void) 70%);
+    padding:2rem;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.4) 0px, transparent 2px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, transparent 1px, transparent 60px);
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    box-shadow: inset 0 0 18vw 4vw rgba(0,0,0,0.92);
+    pointer-events:none;
+  }
+
+  .candle-flicker{
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 45% 40% at 50% 36%, rgba(181,52,42,0.16), transparent 65%);
+    animation:flicker 5s infinite ease-in-out;
+    pointer-events:none;
+  }
+
+  @keyframes flicker{
+    0%,100%{opacity:1;}
+    8%{opacity:0.85;}
+    18%{opacity:1;}
+    32%{opacity:0.7;}
+    45%{opacity:0.95;}
+    60%{opacity:0.8;}
+    78%{opacity:1;}
+    88%{opacity:0.88;}
+  }
+
+  .eyebrow{
+    position:relative; z-index:2;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    font-size:0.78rem;
+    color:var(--brass-bright);
+    margin-bottom:1.6rem;
+    opacity:0.85;
+  }
+
+  .hero h1{
+    position:relative; z-index:2;
+    font-family:'UnifrakturMaguntia', cursive;
+    font-weight:400;
+    font-size:clamp(2.6rem, 9vw, 6.4rem);
+    color:var(--paper);
+    text-shadow:
+      0 0 30px rgba(181,52,42,0.55),
+      0 0 90px rgba(92,28,20,0.45),
+      0 4px 18px rgba(0,0,0,0.9);
+    line-height:1.05;
+    max-width:18ch;
+  }
+
+  .hero .subtitle{
+    position:relative; z-index:2;
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1rem, 2vw, 1.3rem);
+    color:var(--paper-dim);
+    margin-top:1.2rem;
+    letter-spacing:0.04em;
+  }
+
+  .impact-line{
+    position:relative; z-index:2;
+    margin-top:3rem;
+    max-width:32ch;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.15rem, 2.6vw, 1.55rem);
+    color:#ffffff;
+    line-height:1.55;
+    border-top:1px solid rgba(184,148,90,0.35);
+    border-bottom:1px solid rgba(184,148,90,0.35);
+    padding:1.1rem 0;
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:2.4rem; left:50%; transform:translateX(-50%);
+    z-index:2;
+    font-family:'Cormorant Garamond', serif;
+    font-size:0.72rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--brass);
+    opacity:0.7;
+    display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  }
+  .scroll-cue span{
+    width:1px; height:32px;
+    background:linear-gradient(var(--brass), transparent);
+    animation:drip 2.2s infinite ease-in-out;
+  }
+  @keyframes drip{
+    0%{transform:scaleY(0.3); transform-origin:top;}
+    50%{transform:scaleY(1); transform-origin:top;}
+    100%{transform:scaleY(0.3); transform-origin:top;}
+  }
+
+  /* ================= PAGE / SECTION STRUCTURE ================= */
+  main{
+    position:relative;
+    background:var(--void);
+  }
+
+  .leaf{
+    position:relative;
+    max-width:760px;
+    margin:0 auto;
+    padding:5.5rem 1.8rem;
+  }
+
+  .leaf + .leaf{
+    border-top:1px solid rgba(138,109,59,0.18);
+  }
+
+  .leaf::before{
+    content:"";
+    position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:90%; max-width:680px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(138,109,59,0.45), transparent);
+  }
+
+  .leaf:first-of-type::before{display:none;}
+
+  .case-no{
+    display:inline-block;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:0.82rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:1rem;
+    opacity:0.85;
+  }
+
+  h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(1.9rem, 4vw, 2.7rem);
+    color:var(--paper);
+    margin-bottom:1.6rem;
+    letter-spacing:0.01em;
+  }
+
+  h2 em{
+    color:var(--brass-bright);
+    font-style:italic;
+  }
+
+  p{
+    color:var(--paper-dim);
+    margin-bottom:1.15rem;
+    max-width:62ch;
+  }
+
+  p:last-child{margin-bottom:0;}
+
+  strong{color:var(--paper); font-weight:600;}
+
+  .drop p:first-of-type::first-letter{
+    font-family:'UnifrakturMaguntia', cursive;
+    font-size:3.6rem;
+    float:left;
+    line-height:0.8;
+    padding-right:0.18em;
+    padding-top:0.08em;
+    color:var(--brass-bright);
+    text-shadow:0 0 18px rgba(138,109,59,0.4);
+  }
+
+  /* ---------- temas: lista em formato de "evidências" ---------- */
+  .themes{
+    list-style:none;
+    display:grid;
+    gap:1.6rem;
+    margin-top:2.2rem;
+  }
+
+  .themes li{
+    position:relative;
+    padding-left:1.7rem;
+    border-left:1px solid rgba(138,109,59,0.4);
+  }
+
+  .themes li::before{
+    content:"✦";
+    position:absolute; left:-0.5rem; top:0.15rem;
+    color:var(--brass);
+    font-size:0.8rem;
+    background:var(--void);
+    padding:0 0.2rem;
+  }
+
+  .themes h3{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.28rem;
+    color:var(--candle);
+    margin-bottom:0.35rem;
+  }
+
+  .themes p{font-size:0.97rem;}
+
+  /* ---------- autor ---------- */
+  .author-card{
+    display:flex;
+    gap:2rem;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+
+  .author-portrait{
+    flex:0 0 auto;
+    width:108px; height:108px;
+    border-radius:50%;
+    border:1px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'UnifrakturMaguntia', cursive;
+    font-size:2.6rem;
+    color:var(--brass-bright);
+    background:radial-gradient(circle at 35% 30%, rgba(138,109,59,0.25), var(--wood) 75%);
+    box-shadow:0 0 0 6px rgba(138,109,59,0.08), 0 8px 30px rgba(0,0,0,0.6);
+    flex-shrink:0;
+  }
+
+  .author-text{flex:1 1 320px;}
+
+  .author-text h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:1.4rem;
+    color:var(--paper);
+    margin-bottom:0.25rem;
+  }
+
+  .author-text .role{
+    font-style:italic;
+    color:var(--brass-bright);
+    font-size:0.95rem;
+    display:block;
+    margin-bottom:0.9rem;
+  }
+
+  /* ---------- opinião ---------- */
+  .verdict{
+    background:linear-gradient(180deg, rgba(138,109,59,0.06), transparent);
+    border:1px solid rgba(138,109,59,0.25);
+    padding:2.2rem clamp(1.4rem, 5vw, 2.6rem);
+    border-radius:2px;
+  }
+
+  .stars{
+    font-size:1.4rem;
+    letter-spacing:0.2em;
+    color:var(--brass-bright);
+    margin-bottom:1.2rem;
+    text-shadow:0 0 12px rgba(138,109,59,0.5);
+  }
+
+  .pull-quote{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.2rem, 2.5vw, 1.5rem);
+    color:var(--paper);
+    line-height:1.5;
+    margin:1.6rem 0;
+    padding-left:1.2rem;
+    border-left:2px solid var(--brass);
+  }
+
+  /* ---------- footer / encerramento ---------- */
+  footer{
+    text-align:center;
+    padding:5rem 1.8rem 4rem;
+    background:linear-gradient(0deg, var(--wood), var(--void));
+  }
+
+  .seal{
+    width:54px; height:54px;
+    margin:0 auto 1.6rem;
+    border:1px solid var(--brass);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'UnifrakturMaguntia', cursive;
+    color:var(--brass-bright);
+    font-size:1.5rem;
+    opacity:0.8;
+  }
+
+  footer p{
+    margin:0 auto;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:0.95rem;
+    color:var(--brass);
+    opacity:0.75;
+  }
+
+  /* ---------- focus visibility ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--candle);
+    outline-offset:3px;
+  }
+
+  /* ---------- responsive tweaks ---------- */
+  @media (max-width:560px){
+    .leaf{padding:3.6rem 1.4rem;}
+    .author-card{gap:1.4rem;}
+    body{font-size:17.5px;}
+  }
+
+  /* ================= ILUSTRAÇÕES ORIGINAIS (CSS puro) ================= */
+  .art{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin:2.4rem 0 0.6rem;
+  }
+
+  .art-frame{
+    position:relative;
+    width:100%;
+    max-width:340px;
+    aspect-ratio:4/3;
+    background:radial-gradient(ellipse 80% 70% at 50% 100%, rgba(181,52,42,0.10), transparent 70%), var(--wood);
+    border:1px solid rgba(138,109,59,0.3);
+    overflow:hidden;
+  }
+
+  .art-frame::after{
+    content:"";
+    position:absolute; inset:0;
+    box-shadow: inset 0 0 3.5rem rgba(0,0,0,0.85);
+    pointer-events:none;
+  }
+
+  /* ---- Ilustração 1: a casa isolada ---- */
+  .art-house{
+    position:absolute; bottom:0; left:50%;
+    transform:translateX(-50%);
+    width:62%;
+  }
+  .art-house .roof{
+    width:0; height:0;
+    margin:0 auto;
+    border-left:55px solid transparent;
+    border-right:55px solid transparent;
+    border-bottom:46px solid #0d0805;
+  }
+  .art-house .body{
+    width:124px;
+    height:88px;
+    margin:0 auto;
+    background:linear-gradient(180deg, var(--leather), var(--wood));
+    position:relative;
+    border-top:1px solid rgba(0,0,0,0.4);
+  }
+  .art-house .window{
+    position:absolute;
+    top:22px; left:50%;
+    transform:translateX(-50%);
+    width:18px; height:24px;
+    background:radial-gradient(circle at 50% 40%, #e8503f 0%, #7a1d14 70%, #3a0c08 100%);
+    box-shadow:0 0 18px 4px rgba(181,52,42,0.55), 0 0 40px 10px rgba(181,52,42,0.18);
+    border:1px solid #1a0d06;
+  }
+  .art-house .door{
+    position:absolute;
+    bottom:0; left:50%;
+    transform:translateX(-50%);
+    width:22px; height:38px;
+    background:#0e0905;
+    border:1px solid rgba(138,109,59,0.4);
+    border-bottom:none;
+    border-radius:3px 3px 0 0;
+  }
+  .art-house .ground{
+    width:100%; height:10px;
+    background:linear-gradient(90deg, transparent, var(--leather) 20%, var(--leather) 80%, transparent);
+    opacity:0.6;
+  }
+  .art-house .fog{
+    position:absolute;
+    bottom:0; left:-20%;
+    width:140%; height:30px;
+    background:radial-gradient(ellipse 60% 100% at 50% 100%, rgba(232,224,210,0.08), transparent 75%);
+  }
+  .art-house .moon{
+    position:absolute; top:8%; right:14%;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #f1ead8, #9a917a 75%);
+    box-shadow:0 0 22px 6px rgba(232,224,210,0.12);
+    opacity:0.55;
+  }
+  .art-house .tree{
+    position:absolute; bottom:0;
+    width:3px; height:54px;
+    background:linear-gradient(180deg, transparent, #000 55%);
+    opacity:0.95;
+    z-index:2;
+  }
+  .art-house .tree::before{
+    content:"";
+    position:absolute; top:-4px; left:50%; transform:translateX(-50%);
+    width:2px; height:26px;
+    background:#000;
+    box-shadow:
+      -9px 7px 0 -0.5px #000,
+      9px 13px 0 -0.5px #000,
+      -6px 18px 0 -0.5px #000,
+      6px 22px 0 -0.5px #000;
+  }
+  .art-house .tree.left{left:5%;}
+  .art-house .tree.right{right:7%; height:40px;}
+
+  /* ---- Ilustração 2: a porta entreaberta ---- */
+  .art-door-scene{
+    position:absolute; inset:0;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .art-door-scene .frame-wall{
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 38px),
+      linear-gradient(180deg, var(--wood), var(--void));
+  }
+  .art-door-scene .doorway{
+    position:relative;
+    width:108px; height:78%;
+    background:#06040300;
+    border:3px solid var(--leather);
+    border-bottom:none;
+    border-radius:4px 4px 0 0;
+    display:flex;
+    align-items:stretch;
+    overflow:hidden;
+  }
+  .art-door-scene .door-leaf{
+    width:62%; height:100%;
+    background:linear-gradient(135deg, #2a1b10, #160e08 60%);
+    border-right:2px solid rgba(0,0,0,0.6);
+    transform-origin:left center;
+    transform:perspective(400px) rotateY(28deg);
+    box-shadow:6px 0 14px rgba(0,0,0,0.6);
+  }
+  .art-door-scene .gap-light{
+    flex:1;
+    background:linear-gradient(90deg, rgba(181,52,42,0.85), rgba(181,52,42,0.05));
+    box-shadow:0 0 30px 8px rgba(181,52,42,0.35);
+  }
+  .art-door-scene .knob{
+    position:absolute; right:8px; top:46%;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--brass-bright);
+    box-shadow:0 0 4px rgba(184,148,90,0.7);
+  }
+
+  /* ---- Ilustração 3: a vela ---- */
+  .art-candle-scene{
+    position:absolute; inset:0;
+    display:flex; align-items:flex-end; justify-content:center;
+    padding-bottom:22%;
+  }
+  .art-candlestick{
+    position:relative;
+    width:20px; height:64px;
+    background:linear-gradient(180deg, #f3ead7, #cdbfa0 85%, #a89878);
+    border-radius:2px;
+    box-shadow:0 0 24px 10px rgba(181,52,42,0.18);
+  }
+  .art-candlestick::before{
+    content:"";
+    position:absolute; left:50%; top:-3px; transform:translateX(-50%);
+    width:6px; height:10px;
+    background:#3a2a16;
+    border-radius:1px;
+  }
+  .art-flame{
+    position:absolute; left:50%; top:-25px; transform:translateX(-50%);
+    width:13px; height:27px;
+    border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    background:radial-gradient(ellipse at 50% 70%, #fff8e4 0%, #f7c44a 30%, #e85c3a 60%, #b5342a 85%, transparent 100%);
+    box-shadow:0 0 16px 4px rgba(247,196,74,0.5), 0 0 36px 14px rgba(181,52,42,0.4);
+    animation:flame-flicker 2.6s infinite ease-in-out;
+    transform-origin:bottom center;
+    z-index:3;
+  }
+  @keyframes flame-flicker{
+    0%,100%{transform:translateX(-50%) rotate(0deg) scaleY(1);}
+    20%{transform:translateX(-50%) rotate(-3deg) scaleY(0.96);}
+    40%{transform:translateX(-50%) rotate(2deg) scaleY(1.04);}
+    60%{transform:translateX(-50%) rotate(-2deg) scaleY(0.98);}
+    80%{transform:translateX(-50%) rotate(3deg) scaleY(1.02);}
+  }
+  .art-candle-scene .smoke-wisp{
+    position:absolute; left:50%; top:-58px; transform:translateX(-50%);
+    width:2px; height:36px;
+    background:linear-gradient(180deg, rgba(232,224,210,0.22), transparent);
+    opacity:0.5;
+  }
+
+  .art-caption{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:0.85rem;
+    color:var(--brass);
+    opacity:0.75;
+    margin-top:0.8rem;
+    letter-spacing:0.03em;
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= CAPA ================= -->
+<section class="hero">
+  <div class="candle-flicker" aria-hidden="true"></div>
+  <p class="eyebrow">Baseado em fatos reais · 1971</p>
+  <h1>A Invocação<br>do Mal</h1>
+  <p class="subtitle">um filme de James Wan</p>
+  <p class="impact-line">"Não acreditamos em demônios facilmente — até o dia em que um nos olha de volta."</p>
+  <div class="scroll-cue" aria-hidden="true">
+    <span></span>
+    role para o dossiê
+  </div>
+</section>
+
+<main>
+
+  <!-- ================= SINOPSE ================= -->
+  <section class="leaf drop">
+    <span class="case-no">Dossiê Nº 1</span>
+    <h2>Sinopse <em>(sem spoilers do final)</em></h2>
+    <p>Em 1971, os investigadores paranormais Ed e Lorraine Warren são chamados para ajudar a família Perron, que acabou de se mudar para uma antiga fazenda isolada no interior de Rhode Island. Desde a chegada, fenômenos cada vez mais perturbadores tomam conta da casa: relógios que param à mesma hora todas as noites, portas que se fecham sozinhas, presenças que se movem nos cantos da visão.</p>
+    <p>Conforme os Warren investigam o histórico sombrio do terreno, descobrem que a força que atormenta a família não é apenas uma assombração comum — é algo muito mais antigo e hostil, ligado a um pacto sombrio feito décadas antes. À medida que os ataques se intensificam e passam a ameaçar diretamente a integridade da família, o casal precisa decidir até onde está disposto a ir para proteger pessoas que nunca pediram para enfrentar algo assim.</p>
+    <p>O filme constrói seu terror não em sustos baratos, mas em uma <strong>tensão que cresce lentamente</strong>, sustentada por uma atmosfera de casa antiga, sombras e silêncio — até que o silêncio deixa de ser seguro.</p>
+    <div class="art" aria-hidden="true">
+      <div class="art-frame">
+        <div class="art-house">
+          <div class="moon"></div>
+          <div class="tree left"></div>
+          <div class="tree right"></div>
+          <div class="roof"></div>
+          <div class="body">
+            <div class="window"></div>
+            <div class="door"></div>
+          </div>
+          <div class="ground"></div>
+          <div class="fog"></div>
+        </div>
+      </div>
+    </div>
+    <p class="art-caption">A fazenda dos Perron, Rhode Island — onde tudo começa</p>
+  </section>
+
+  <!-- ================= SOBRE O CRIADOR ================= -->
+  <section class="leaf">
+    <span class="case-no">Dossiê Nº 2</span>
+    <h2>Sobre o <em>criador</em></h2>
+    <div class="author-card">
+      <div class="author-portrait" aria-hidden="true">JW</div>
+      <div class="author-text">
+        <h3>James Wan</h3>
+        <span class="role">Diretor, roteirista e produtor</span>
+        <p>James Wan é um cineasta malaio-australiano nascido em 1977, reconhecido como uma das vozes mais influentes do terror moderno. Ele começou sua carreira com <strong>Jogos Mortais</strong> (2004), filme de baixíssimo orçamento que deu origem a uma das franquias de terror mais lucrativas da história, e desde então construiu uma carreira marcada pela capacidade de transformar histórias de assombração em verdadeiros estudos de tensão e construção de atmosfera.</p>
+        <p>Com <strong>A Invocação do Mal</strong> (2013), Wan deu início a um dos universos cinematográticos de terror mais bem-sucedidos já criados, inspirado nos casos reais investigados pelo casal Ed e Lorraine Warren. Sua marca registrada é o uso de câmeras lentas e enquadramentos cuidadosamente compostos para guiar o olhar do espectador exatamente para onde o medo mora.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEMAS ================= -->
+  <section class="leaf">
+    <span class="case-no">Dossiê Nº 3</span>
+    <h2>Principais <em>temas</em></h2>
+    <ul class="themes">
+      <li>
+        <h3>Fé contra o desconhecido</h3>
+        <p>Os Warren enfrentam o mal não apenas com instrumentos de investigação, mas com convicção religiosa e afeto mútuo — o filme sugere que aquilo em que acreditamos pode ser uma forma real de proteção.</p>
+      </li>
+      <li>
+        <h3>A casa como organismo vivo</h3>
+        <p>A fazenda dos Perron deixa de ser cenário e se torna quase uma personagem: ela guarda memória, guarda dor, e parece reagir à presença de quem nela habita.</p>
+      </li>
+      <li>
+        <h3>Família e proteção</h3>
+        <p>No centro do horror está sempre uma família tentando se manter unida. O medo funciona porque o filme primeiro nos faz importar-nos com essas pessoas comuns.</p>
+      </li>
+      <li>
+        <h3>O peso do passado</h3>
+        <p>Atos cometidos décadas antes continuam a produzir consequências no presente — um lembrete de que o que é enterrado raramente fica enterrado.</p>
+      </li>
+    </ul>
+    <div class="art" aria-hidden="true">
+      <div class="art-frame">
+        <div class="art-door-scene">
+          <div class="frame-wall"></div>
+          <div class="doorway">
+            <div class="door-leaf">
+              <div class="knob"></div>
+            </div>
+            <div class="gap-light"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="art-caption">O que está entreaberto raramente fica fechado</p>
+  </section>
+
+  <!-- ================= OPINIÃO ================= -->
+  <section class="leaf">
+    <span class="case-no">Dossiê Nº 4 — Parecer Final</span>
+    <h2>Minha <em>opinião</em></h2>
+    <div class="verdict">
+      <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+      <p><strong>A Invocação do Mal</strong> é, para mim, um dos melhores exemplos de como o terror pode ser inteligente sem depender de violência gratuita. O que mais me marcou foi a paciência do filme: James Wan deixa o medo crescer aos poucos, usando som, iluminação e movimentos de câmera muito bem pensados, em vez de apostar só em sustos repentinos.</p>
+      <p class="pull-quote">O que mais assusta não é o monstro que aparece — é o som de passos no andar de cima quando você sabe que está sozinho em casa.</p>
+      <p>Também gosto muito da relação entre Ed e Lorraine Warren: o filme humaniza os investigadores e mostra que o verdadeiro centro da história é o cuidado entre as pessoas, não apenas o sobrenatural. Isso torna o terror mais eficaz, porque nos importamos genuinamente com quem está em perigo.</p>
+      <p>Recomendo este filme para quem gosta de terror mais atmosférico e tenso, que prefere construção de suspense a sustos fáceis. É também uma ótima porta de entrada para quem quer conhecer o gênero sem recorrer a clichês — e para quem se interessa por histórias inspiradas em casos reais de investigação paranormal.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="art-frame">
+        <div class="art-candle-scene">
+          <div class="art-candlestick">
+            <div class="art-flame"></div>
+            <div class="smoke-wisp"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="art-caption">Algumas luzes, é melhor não apagar</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="seal" aria-hidden="true">✠</div>
+  <p>Trabalho de Português · Análise de obra audiovisual</p>
+</footer>
+
+</body>
+</html>
